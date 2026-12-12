@@ -1,0 +1,16 @@
+digraph P {
+  rankdir=LR; forcelabels=true; dpi=200; nodesep=0.5; ranksep=0.55;
+  node [fontname="DejaVu Serif", fontsize=10];
+  edge [fontname="DejaVu Serif", fontsize=9, arrowsize=0.7];
+  P1 [shape=circle, label="P1\n●", width=0.6, fixedsize=true];
+  P2 [shape=circle, label="P2", width=0.6, fixedsize=true];
+  P3 [shape=circle, label="P3", width=0.6, fixedsize=true];
+  P4 [shape=circle, label="P4\nN", width=0.6, fixedsize=true];
+  P5 [shape=circle, label="P5", width=0.6, fixedsize=true];
+  node [shape=box, style=filled, fillcolor="#333333", fontcolor="black", width=0.15, height=0.6, label=""];
+  T1 [xlabel="T1"];
+  T2 [xlabel="T2"];
+  T3 [xlabel="T3"];
+  T4 [xlabel="T4"];
+  P1->T1->P2; P2->T2->P3; P2->T3; T3->P1; P3->T4; P4->T4; T4->P5; T4->P1;
+}

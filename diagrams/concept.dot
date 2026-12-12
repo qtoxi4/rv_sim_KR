@@ -1,0 +1,21 @@
+digraph G {
+  rankdir=TB; dpi=200; nodesep=0.5; ranksep=0.4;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fa", color="#4a6fa5", fontname="DejaVu Serif", fontsize=11];
+  edge [color="#333333", fontname="DejaVu Serif", fontsize=9];
+  IN [label="Вхідні дані\n• закон розподілу F(x)\n• параметри закону\n• обсяг вибірки N\n• зерно z₀, тип БГВЧ", fillcolor="#fff7e6", color="#b8860b"];
+  BG [label="Підсистема 1\nБазовий генератор\nz(i+1) = a·z(i) mod m\nu(i) = z(i)/m"];
+  TR [label="Підсистема 2\nПеретворювач\nx = φ(u₁,…,u_k)\n(метод оберненої функції,\nБокса–Мюллера, ЦГТ,\nНеймана, табличний…)"];
+  SM [label="Вибірка\nx₁, x₂, …, x_N", shape=cylinder, fillcolor="#f4f4f4", color="#666666"];
+  ST [label="Підсистема 3\nСтатистична обробка\nM*, D*, асиметрія, ексцес,\nгістограма, F_N(x)"];
+  HT [label="Підсистема 4\nПеревірка гіпотез\nχ² Пірсона,\nКолмогорова"];
+  OUT [label="Вихідні характеристики\n• оцінки та похибки\n• χ², λ, p-value\n• висновок про H₀\n• час / витрати u", fillcolor="#eaf6ea", color="#2e7d32"];
+  EX [label="Підсистема 5\nПланування експерименту\n(ПФЕ 2³, ANOVA)", fillcolor="#f9ecec", color="#b22222"];
+  IN -> BG -> TR; TR -> SM; OUT -> HT -> ST -> SM [dir=back];
+  IN -> TR [style=dashed, label="параметри"];
+  
+  EX -> IN [style=dashed, label="рівні\nфакторів"];
+  OUT -> EX [style=dashed, label="відгук y"];
+  {rank=same; IN; BG; TR;}
+  {rank=same; OUT; HT; ST; SM;}
+  {rank=min; EX;}
+}

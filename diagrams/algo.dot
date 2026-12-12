@@ -1,0 +1,19 @@
+digraph A {
+  dpi=200; nodesep=0.3; ranksep=0.28;
+  node [fontname="DejaVu Serif", fontsize=11, shape=box, style=filled, fillcolor="#eef3fa", color="#4a6fa5"];
+  edge [fontname="DejaVu Serif", fontsize=10];
+  S [label="Початок", shape=ellipse, fillcolor="#ffffff"];
+  I [label="Введення: закон, параметри, N, z₀, тип БГВЧ", shape=parallelogram];
+  G [label="Ініціалізація БГВЧ: z := z₀;  i := 0"];
+  C [label="i < N ?", shape=diamond, fillcolor="#fff7e6"];
+  U [label="Отримати k базових чисел u₁…u_k\n(z := a·z mod m;  u := z/m)"];
+  T [label="Обчислити кандидата x := φ(u₁,…,u_k)"];
+  R [label="Умова прийняття\nвиконана?", shape=diamond, fillcolor="#fff7e6"];
+  W [label="i := i + 1;  x_i := x"];
+  E1 [label="Обчислити оцінки M*, D*, A*, E*;\nпобудувати гістограму та F_N(x)"];
+  E2 [label="Обчислити χ², λ = √N·D_N;\nпорівняти з критичними значеннями"];
+  O [label="Виведення результатів, графіків,\nзбереження вибірки", shape=parallelogram];
+  F [label="Кінець", shape=ellipse, fillcolor="#ffffff"];
+  S->I->G->C; C->U [label=" так"]; U->T->R; R->W [label=" так"]; R->U [label=" ні (метод\n Неймана, полярний)"];
+  W->C; C->E1 [label=" ні"]; E1->E2->O->F;
+}
